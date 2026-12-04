@@ -574,11 +574,11 @@
       <div class="step-title">Power Analysis</div>
       <div class="step-body">
         Minimum Detectable Effect: <strong>1 percentage point</strong><br>
-        Baseline retention (D1): <strong>44.8%</strong><br>
-        Required n per group: <strong>38,820</strong><br>
+        Baseline retention (D7): <strong>19.0%</strong><br>
+        Required n per group: <strong>about 23,700</strong><br>
         Actual n (control): <strong>44,700</strong><br>
         Actual n (treatment): <strong>45,489</strong><br><br>
-        <strong>✓ Test is adequately powered at 80%</strong>
+        <strong>✓ Sample exceeds the 80% power requirement (calculated retrospectively)</strong>
       </div>
     </div>
     <div class="step-block">
@@ -590,7 +590,7 @@
         Actual split: <strong>49.6% / 50.4%</strong><br>
         Chi² statistic: <strong>6.90</strong><br>
         p-value: <strong>0.009</strong><br><br>
-        <strong style="color:#f5a623">⚠ Mild SRM detected. Proceed with caution — results directionally valid but flag to engineering.</strong>
+        <strong style="color:#f5a623">⚠ Mild SRM detected. Proceed with caution — treat results as provisional and flag to engineering.</strong>
       </div>
     </div>
     <div class="step-block">
@@ -610,8 +610,8 @@
       <div class="step-body">
         <strong>Frequentist:</strong> Two-proportion Z-test with Wilson confidence intervals<br>
         <strong>Bayesian:</strong> Beta-Binomial conjugate model, 100,000 posterior samples<br>
-        <strong>Segmentation:</strong> Casual / Core / Power users by engagement quartile<br>
-        <strong>Correction:</strong> Bonferroni threshold across three segments: α = 0.017
+        <strong>Segmentation:</strong> Exploratory cuts by rounds played (&lt;5, 5–49, 50–500, &gt;500)<br>
+        <strong>Correction:</strong> Bonferroni threshold across four cuts: α = 0.0125
       </div>
     </div>
   </div>
@@ -623,34 +623,34 @@
     <div class="stat-card">
       <div class="stat-label">D1 Retention · Control</div>
       <div class="stat-value">44.8%</div>
-      <div class="stat-sub">CI: [44.3%, 45.3%]</div>
+      <div class="stat-sub">CI: [44.4%, 45.3%]</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">D1 Retention · Treatment</div>
-      <div class="stat-value">44.4%</div>
-      <div class="stat-sub">CI: [43.9%, 44.8%]</div>
+      <div class="stat-value">44.2%</div>
+      <div class="stat-sub">CI: [43.8%, 44.7%]</div>
     </div>
     <div class="stat-card good">
       <div class="stat-label">D7 Retention · Control</div>
-      <div class="stat-value">10.3%</div>
-      <div class="stat-sub">CI: [10.0%, 10.6%]</div>
+      <div class="stat-value">19.0%</div>
+      <div class="stat-sub">CI: [18.7%, 19.4%]</div>
       <span class="badge pass">Higher</span>
     </div>
     <div class="stat-card warn">
       <div class="stat-label">D7 Retention · Treatment</div>
-      <div class="stat-value">9.9%</div>
-      <div class="stat-sub">CI: [9.6%, 10.2%]</div>
+      <div class="stat-value">18.2%</div>
+      <div class="stat-sub">CI: [17.9%, 18.6%]</div>
       <span class="badge fail">Lower</span>
     </div>
     <div class="stat-card">
       <div class="stat-label">D7 Relative Lift (Control)</div>
       <div class="stat-value">+4.5%</div>
       <div class="stat-sub">Control outperforms treatment</div>
-      <span class="badge pass">Significant · p=0.027</span>
+      <span class="badge pass">Significant · p=0.002</span>
     </div>
     <div class="stat-card alert">
       <div class="stat-label">Bayesian Confidence</div>
-      <div class="stat-value">98.6%</div>
+      <div class="stat-value">99.9%</div>
       <div class="stat-sub">P(Control &gt; Treatment) for D7</div>
       <span class="badge pass">Strong Evidence</span>
     </div>
@@ -673,8 +673,8 @@
   </div>
 
   <div class="chart-panel">
-    <div class="chart-title">User Segment Distribution</div>
-    <div class="chart-subtitle">Game rounds played in first 14 days — distribution by version</div>
+    <div class="chart-title">Rounds Played Distribution</div>
+    <div class="chart-subtitle">Share of each group (%) by game rounds played in first 14 days</div>
     <canvas id="segChart"></canvas>
   </div>
 
@@ -699,39 +699,57 @@
       <tbody>
         <tr>
           <td>Day-1 Retention</td>
-          <td>44.80%</td>
-          <td>44.39%</td>
-          <td class="positive">+0.41pp</td>
-          <td>1.24</td>
-          <td>0.216</td>
+          <td>44.82%</td>
+          <td>44.23%</td>
+          <td class="positive">+0.59pp</td>
+          <td>1.78</td>
+          <td>0.074</td>
           <td class="not-sig">✗ No</td>
         </tr>
         <tr>
           <td>Day-7 Retention</td>
-          <td>10.32%</td>
-          <td>9.87%</td>
-          <td class="positive">+0.45pp</td>
-          <td>2.21</td>
-          <td class="sig">0.027</td>
+          <td>19.02%</td>
+          <td>18.20%</td>
+          <td class="positive">+0.82pp</td>
+          <td>3.16</td>
+          <td>0.002</td>
           <td class="sig">✓ Yes</td>
         </tr>
         <tr>
-          <td>Casual Users · D7</td>
-          <td>10.1%</td>
-          <td>9.7%</td>
-          <td class="positive">+0.4pp</td>
-          <td>1.59</td>
-          <td>0.112</td>
+          <td>&lt;5 rounds · D7 (exploratory)</td>
+          <td>1.13%</td>
+          <td>1.25%</td>
+          <td class="">−0.12pp</td>
+          <td>−0.82</td>
+          <td>0.414</td>
           <td class="not-sig">✗ No</td>
         </tr>
         <tr>
-          <td>Core Users · D7</td>
-          <td>10.8%</td>
-          <td>10.1%</td>
-          <td class="positive">+0.7pp</td>
-          <td>1.76</td>
-          <td>0.079</td>
-          <td class="not-sig">✗ Marginal</td>
+          <td>5–49 rounds · D7 (exploratory)</td>
+          <td>9.04%</td>
+          <td>8.10%</td>
+          <td class="positive">+0.94pp</td>
+          <td>3.57</td>
+          <td>&lt;0.001</td>
+          <td class="sig">✓ Yes</td>
+        </tr>
+        <tr>
+          <td>50–500 rounds · D7 (exploratory)</td>
+          <td>54.30%</td>
+          <td>51.73%</td>
+          <td class="positive">+2.57pp</td>
+          <td>3.85</td>
+          <td>&lt;0.001</td>
+          <td class="sig">✓ Yes</td>
+        </tr>
+        <tr>
+          <td>&gt;500 rounds · D7 (exploratory)</td>
+          <td>94.85%</td>
+          <td>96.27%</td>
+          <td class="">−1.42pp</td>
+          <td>−1.01</td>
+          <td>0.312</td>
+          <td class="not-sig">✗ No</td>
         </tr>
       </tbody>
     </table>
@@ -750,14 +768,14 @@
         <span>P(Treatment &gt; Control)</span>
       </div>
       <div class="bayes-bar">
-        <div class="bayes-fill" style="width: 98.6%">98.6%</div>
-        <span class="bayes-rest">1.4%</span>
+        <div class="bayes-fill" style="width: 99.9%">99.9%</div>
+        <span class="bayes-rest">0.1%</span>
       </div>
     </div>
 
     <div class="step-body" style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px;line-height:1.8">
-      Expected lift of keeping Control: <strong style="color:var(--teal)">+0.44 percentage points</strong> on D7 retention<br>
-      With 98.6% posterior probability that Control outperforms Treatment, the Bayesian evidence <strong style="color:var(--text)">strongly corroborates</strong> the frequentist finding.<br>
+      Expected lift of keeping Control: <strong style="color:var(--teal)">+0.82 percentage points</strong> on D7 retention<br>
+      With 99.9% posterior probability that Control outperforms Treatment, the Bayesian evidence <strong style="color:var(--text)">strongly corroborates</strong> the frequentist finding.<br>
       A credible interval of the lift excludes zero.
     </div>
   </div>
@@ -787,8 +805,8 @@
   <div class="section-label">07 · Segment Insight</div>
 
   <div class="chart-panel">
-    <div class="chart-title">D7 Retention by User Segment</div>
-    <div class="chart-subtitle">Casual (&lt;5 rounds) · Core (5–50) · Power (50–500) — who drives the difference?</div>
+    <div class="chart-title">D7 Retention by Rounds Played (exploratory)</div>
+    <div class="chart-subtitle">Rounds are measured after assignment, so these are not causal segment effects</div>
     <canvas id="segRetChart"></canvas>
   </div>
 
@@ -801,11 +819,11 @@
       <div class="verdict-title">Do not ship Treatment. Hold at Control.</div>
     </div>
     <div class="verdict-body">
-      <strong>Finding:</strong> Moving the friction gate later (Treatment: Step 40) significantly reduces Day-7 retention (p=0.027, Bayesian confidence 98.6%). Day-1 retention is not significantly affected — the divergence emerges at 7 days, suggesting users exposed to the later gate disengage before forming a habit loop.<br><br>
+      <strong>Finding:</strong> Day-7 retention is lower with the later gate (19.02% vs 18.20%, p = 0.002, 99.9% posterior probability favouring gate 30). Day-1 retention shows no significant difference (p = 0.074). Total rounds played, the guardrail, is borderline (medians 17 vs 16, Mann-Whitney p = 0.050).<br><br>
       <strong>Status:</strong> Provisional: a sample ratio mismatch (p = 0.009) needs auditing before this is treated as confirmed.<br><br>
-      <strong>Segment note:</strong> Both segments tested point the same way (Core users, 5–50 rounds, show the larger gap), but neither is significant on its own (Casual p = 0.112, Core p = 0.079; Bonferroni threshold 0.017).<br><br>
-      <strong>SRM caveat:</strong> A mild sample ratio mismatch was detected (p=0.009). Engineering should audit the assignment mechanism before running a follow-up experiment. Results are directionally robust but should be considered with this caveat.<br><br>
-      <strong>Next steps:</strong> (1) Audit SRM root cause. (2) Run a follow-up experiment testing personalised gate placement by user segment — earlier for Core users, later for new casual users. (3) Instrument a 30-day retention metric for the next test to capture full habit formation window.
+      <strong>Exploratory cuts:</strong> The gap appears among users who played 5–500 rounds. Rounds are measured after assignment, so this is a lead for a new test, not a segment effect.<br><br>
+      <strong>SRM caveat:</strong> A mild sample ratio mismatch was detected (p=0.009). Engineering should audit the assignment mechanism before running a follow-up experiment. Treat the result as provisional until then.<br><br>
+      <strong>Next steps:</strong> (1) Audit SRM root cause. (2) Run a follow-up experiment testing gate placement by segment, with segments defined before assignment. (3) Instrument a 30-day retention metric for the next test to capture full habit formation window.
     </div>
   </div>
 
@@ -838,7 +856,7 @@ new Chart(document.getElementById('retentionChart'), {
     datasets: [
       {
         label: 'Control (Gate 30)',
-        data: [44.80, 10.32],
+        data: [44.82, 19.02],
         backgroundColor: TEAL_A,
         borderColor: TEAL,
         borderWidth: 1.5,
@@ -846,7 +864,7 @@ new Chart(document.getElementById('retentionChart'), {
       },
       {
         label: 'Treatment (Gate 40)',
-        data: [44.39, 9.87],
+        data: [44.23, 18.20],
         backgroundColor: RED_A,
         borderColor: RED,
         borderWidth: 1.5,
@@ -882,7 +900,7 @@ new Chart(document.getElementById('ciChart'), {
     datasets: [
       {
         label: 'D7 Retention',
-        data: [10.32, 9.87],
+        data: [19.02, 18.20],
         backgroundColor: [TEAL_A, RED_A],
         borderColor: [TEAL, RED],
         borderWidth: 1.5,
@@ -897,7 +915,7 @@ new Chart(document.getElementById('ciChart'), {
       tooltip: {
         callbacks: {
           afterLabel: (ctx) => {
-            const cis = ['CI: [10.04%, 10.60%]', 'CI: [9.60%, 10.15%]'];
+            const cis = ['CI: [18.66%, 19.39%]', 'CI: [17.85%, 18.56%]'];
             return cis[ctx.dataIndex];
           }
         }
@@ -906,8 +924,8 @@ new Chart(document.getElementById('ciChart'), {
     },
     scales: {
       y: {
-        min: 9,
-        max: 11,
+        min: 17,
+        max: 20,
         grid: { color: 'rgba(30,51,88,0.5)' },
         ticks: { callback: v => v + '%' }
       },
@@ -924,7 +942,7 @@ new Chart(document.getElementById('segChart'), {
     datasets: [
       {
         label: 'Control (Gate 30)',
-        data: [28, 155, 210, 175, 120, 80, 45],
+        data: [4.3, 22.6, 27.8, 20.3, 11.3, 7.8, 5.8],
         backgroundColor: TEAL_A,
         borderColor: TEAL,
         borderWidth: 1,
@@ -932,7 +950,7 @@ new Chart(document.getElementById('segChart'), {
       },
       {
         label: 'Treatment (Gate 40)',
-        data: [30, 158, 213, 178, 122, 81, 44],
+        data: [4.5, 23.3, 27.8, 18.7, 11.8, 8.1, 5.8],
         backgroundColor: RED_A,
         borderColor: RED,
         borderWidth: 1,
@@ -945,7 +963,7 @@ new Chart(document.getElementById('segChart'), {
     plugins: { legend: { position: 'top' } },
     scales: {
       x: { title: { display: true, text: 'Rounds played (first 14 days)', color: '#7a91b5' }, grid: { display: false } },
-      y: { title: { display: true, text: 'Relative frequency', color: '#7a91b5' }, grid: { color: 'rgba(30,51,88,0.5)' } }
+      y: { title: { display: true, text: 'Share of group (%)', color: '#7a91b5' }, grid: { color: 'rgba(30,51,88,0.5)' } }
     }
   }
 });
@@ -954,11 +972,11 @@ new Chart(document.getElementById('segChart'), {
 new Chart(document.getElementById('segRetChart'), {
   type: 'bar',
   data: {
-    labels: ['Casual Users', 'Core Users', 'Power Users'],
+    labels: ['<5 rounds', '5–49', '50–500', '>500'],
     datasets: [
       {
         label: 'Control (Gate 30)',
-        data: [10.1, 10.8, 18.2],
+        data: [1.13, 9.04, 54.30, 94.85],
         backgroundColor: TEAL_A,
         borderColor: TEAL,
         borderWidth: 1.5,
@@ -966,7 +984,7 @@ new Chart(document.getElementById('segRetChart'), {
       },
       {
         label: 'Treatment (Gate 40)',
-        data: [9.7, 10.1, 17.1],
+        data: [1.25, 8.10, 51.73, 96.27],
         backgroundColor: RED_A,
         borderColor: RED,
         borderWidth: 1.5,
@@ -998,8 +1016,8 @@ function updateSim() {
   document.getElementById('usersVal').textContent = users.toLocaleString();
   document.getElementById('revenueVal').textContent = '£' + rev;
 
-  const ctrl_d7 = 0.1032;
-  const treat_d7 = 0.0987;
+  const ctrl_d7 = 0.1902;
+  const treat_d7 = 0.1820;
   const diff = ctrl_d7 - treat_d7;
 
   const retained_ctrl = Math.round(users * ctrl_d7);
