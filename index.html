@@ -611,7 +611,7 @@
         <strong>Frequentist:</strong> Two-proportion Z-test with Wilson confidence intervals<br>
         <strong>Bayesian:</strong> Beta-Binomial conjugate model, 100,000 posterior samples<br>
         <strong>Segmentation:</strong> Casual / Core / Power users by engagement quartile<br>
-        <strong>Correction:</strong> Bonferroni applied for multiple comparisons across segments
+        <strong>Correction:</strong> Bonferroni threshold across three segments: α = 0.017
       </div>
     </div>
   </div>
@@ -758,7 +758,7 @@
     <div class="step-body" style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px;line-height:1.8">
       Expected lift of keeping Control: <strong style="color:var(--teal)">+0.44 percentage points</strong> on D7 retention<br>
       With 98.6% posterior probability that Control outperforms Treatment, the Bayesian evidence <strong style="color:var(--text)">strongly corroborates</strong> the frequentist finding.<br>
-      A credible interval of the lift excludes zero — this is not noise.
+      A credible interval of the lift excludes zero.
     </div>
   </div>
 
@@ -802,7 +802,8 @@
     </div>
     <div class="verdict-body">
       <strong>Finding:</strong> Moving the friction gate later (Treatment: Step 40) significantly reduces Day-7 retention (p=0.027, Bayesian confidence 98.6%). Day-1 retention is not significantly affected — the divergence emerges at 7 days, suggesting users exposed to the later gate disengage before forming a habit loop.<br><br>
-      <strong>Segment note:</strong> The negative effect is most pronounced among Core users (5–500 rounds), the segment with highest long-term value. Casual users are unaffected, consistent with the hypothesis that early friction filters low-intent users.<br><br>
+      <strong>Status:</strong> Provisional: a sample ratio mismatch (p = 0.009) needs auditing before this is treated as confirmed.<br><br>
+      <strong>Segment note:</strong> Both segments tested point the same way (Core users, 5–50 rounds, show the larger gap), but neither is significant on its own (Casual p = 0.112, Core p = 0.079; Bonferroni threshold 0.017).<br><br>
       <strong>SRM caveat:</strong> A mild sample ratio mismatch was detected (p=0.009). Engineering should audit the assignment mechanism before running a follow-up experiment. Results are directionally robust but should be considered with this caveat.<br><br>
       <strong>Next steps:</strong> (1) Audit SRM root cause. (2) Run a follow-up experiment testing personalised gate placement by user segment — earlier for Core users, later for new casual users. (3) Instrument a 30-day retention metric for the next test to capture full habit formation window.
     </div>
@@ -810,7 +811,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <span>Khalifa Banji · Senior Product Data Scientist · <a href="https://linkedin.com/in/thekhalifabanji">linkedin.com/in/thekhalifabanji</a></span>
+    <span>Khalifa Banji · Data Scientist · <a href="https://linkedin.com/in/thekhalifabanji">linkedin.com/in/thekhalifabanji</a></span>
     <span>Data: Cookie Cats A/B Test · Kaggle · 90,189 users</span>
   </footer>
 
